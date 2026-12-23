@@ -1,9 +1,20 @@
 import { ArrowRight, CalendarDays, BookOpen, Server } from "lucide-react";
 import { PageHeading } from "../components/PageHeading";
 import { useSiteLink } from "../components/Layout";
-import { siteTitle, initiators, seminarUrl, matrixSpaceUrl } from "../site";
-import type { Lang } from "../types";
+import { siteTitle, initiators, seminarUrl, matrixSpaceUrl, navigationLabels } from "../site";
+import type { Lang, View } from "../types";
 import landingText from "../content/home.json";
+
+const topics = [
+  { page: "papers", icon: BookOpen,
+    de: "Positionspapier zur mathematischen Forschung", en: "Position paper on mathematical research" },
+  { page: "teaching", icon: BookOpen,
+    de: "Positionspapier zum Mathematikstudium", en: "Position paper on mathematics degree programmes" },
+  { page: "infrastructure", icon: Server,
+    de: "Unser Vorschlag für eine wissenschaftliche KI-Grundversorgung", en: "Our proposal for universal access to AI in research" },
+  { page: "resources", icon: CalendarDays,
+    de: "Vorträge, Diskussionen und weiterführende Materialien", en: "Talks, discussions and further resources" },
+] as const satisfies readonly {page: View; icon: typeof BookOpen; de: string; en: string}[];
 
 export function Landing({ lang }: { lang: Lang }) {
   const link = useSiteLink();
@@ -11,90 +22,55 @@ export function Landing({ lang }: { lang: Lang }) {
   return (
     <>
       <PageHeading
-        eyebrow={
-          de
-            ? "Eine Initiative zu KI und Mathematik"
-            : "An initiative on AI and mathematics"
-        }
+        eyebrow=""
         title={siteTitle[lang]}
         subtitle={<>AI<span className="brand-dot">.</span>MATH</>}
         description={de
-          ? "Die AI.MATH-Initiative formuliert Positionen zum Umgang mit KI in der mathematischen Forschung und Lehre, beleuchtet universitäre KI-Infrastruktur und bündelt weiterführende Materialien und Veranstaltungen."
-          : "The AI.MATH initiative develops positions on the use of AI in mathematical research and education, explores AI infrastructure at universities, and brings together related resources and events."}
+          ? "Die Mathematik erlebt einen epochalen Aufbruch. Künstliche Intelligenz eröffnet neue Möglichkeiten, mathematische Zusammenhänge zu entdecken, zu verstehen und gemeinsam zu erforschen."
+          : "Mathematics is entering a new era. Artificial intelligence is opening up new ways to discover mathematical connections, understand them and explore them together."}
       />
+      <p className="landing-mission">
+        {de
+          ? "Mit AI.MATH möchten wir die Zukunft der mathematischen Forschung und Ausbildung aktiv mitgestalten und unsere Erfahrungen in die gesellschaftliche und wissenschaftspolitische Diskussion einbringen."
+          : "Through AI.MATH, we aim to help shape the future of mathematical research and education and bring our experience to public debate and science policy."}
+      </p>
       <div className="discussion-paths landing-paths">
-        <a href={link(lang, "papers")}>
-          <BookOpen size={20} />
-          <span>
-            <strong>{de ? "Forschung" : "Research"}</strong>
-            <small>
-              {de
-                ? "Positionspapier zur mathematischen Forschung"
-                : "Position paper on mathematical research"}
-            </small>
-          </span>
-          <ArrowRight size={17} />
-        </a>
-        <a href={link(lang, "teaching")}>
-          <BookOpen size={20} />
-          <span>
-            <strong>{de ? "Lehre" : "Education"}</strong>
-            <small>
-              {de
-                ? "Positionspapier zum Mathematikstudium"
-                : "Position paper on mathematics degree programmes"}
-            </small>
-          </span>
-          <ArrowRight size={17} />
-        </a>
-        <a href={link(lang, "horizons")}>
-          <Server size={20} />
-          <span>
-            <strong>{de ? "Infrastruktur" : "Infrastructure"}</strong>
-            <small>
-              {de
-                ? "Beitrag von Thomas Kahle zur KI-Infrastruktur an Universitäten"
-                : "Thomas Kahle’s article on AI infrastructure at universities"}
-            </small>
-          </span>
-          <ArrowRight size={17} />
-        </a>
-        <a href={link(lang, "resources")}>
-          <CalendarDays size={20} />
-          <span>
-            <strong>{de ? "Materialien & Veranstaltungen" : "Resources & Events"}</strong>
-            <small>
-              {de
-                ? "Vorträge, Diskussionen und weiterführende Materialien"
-                : "Talks, discussions and further resources"}
-            </small>
-          </span>
-          <ArrowRight size={17} />
-        </a>
-      </div>
-      <div className="landing-prose prose">
-        <p>
-          {de
-            ? "Die mathematische Gemeinschaft erlebt durch KI einen tiefgreifenden Wandel. Deshalb müssen die in den Positionspapieren formulierten Grundsätze regelmäßig überprüft und anhand neuer Erfahrungen weiterentwickelt werden. Kommentare, Referenzen und Berichte über einschlägige Erfahrungen sind willkommen. Austausch ist im "
-            : "AI is bringing profound change to the mathematical community. The principles formulated in the position papers must therefore be reviewed regularly and developed further based on new experiences. We welcome comments, references, and reports of relevant experiences. You can join the discussion in the "}
-          <a href={matrixSpaceUrl} target="_blank" rel="noopener noreferrer">
-            {de ? "Matrix-Space „Mathematik und KI“" : "“Mathematik und KI” Matrix space"}
+        {topics.map(({page, icon: Icon, ...text}) => (
+          <a key={page} href={link(lang, page)}>
+            <Icon size={20} aria-hidden="true" />
+            <span>
+              <strong>{navigationLabels[lang][page]}</strong>
+              <small>{text[lang]}</small>
+            </span>
+            <ArrowRight size={17} aria-hidden="true" />
           </a>
-          {de ? " sowie im Online-Seminar " : " and at the online seminar "}
-          <a href={seminarUrl} target="_blank" rel="noopener noreferrer">
-            AI and the Future of Mathematics
-          </a>
-          {de
-            ? " möglich, das Vorträge mit anschließenden Diskussionen verbindet."
-            : ", which combines talks with follow-up discussions."}
-        </p>
+        ))}
       </div>
       <article className="landing-prose landing-background prose" aria-labelledby="initiative-background-title">
         <h2 id="initiative-background-title">{de ? "Warum diese Initiative?" : "Why this initiative?"}</h2>
-        {landingText[lang].map((p, i) => (
-          <p key={i}>{p}</p>
+        {landingText[lang].map((paragraph, i) => (
+          <p key={i}>
+            {paragraph.split("**").map((part, j) =>
+              j % 2 ? <strong key={j}>{part}</strong> : part
+            )}
+          </p>
         ))}
       </article>
+      <section className="landing-prose landing-exchange prose" aria-labelledby="exchange-title">
+        <h2 id="exchange-title">{de ? "Mitdiskutieren" : "Join the discussion"}</h2>
+        <p>
+          {de
+            ? "Unsere Positionspapiere entwickeln wir im Austausch mit der mathematischen Gemeinschaft weiter. Wir freuen uns über Kommentare, Hinweise und Erfahrungsberichte im "
+            : "We revise our position papers in consultation with the mathematical community. We welcome comments, suggestions and accounts of your experiences in the "}
+          <a href={matrixSpaceUrl} target="_blank" rel="noopener noreferrer">
+            {de ? "Matrix-Space „Mathematik und KI“" : "“Mathematik und KI” Matrix space"}
+          </a>
+          {de ? " und im Online-Seminar " : " and at the online seminar "}
+          <a href={seminarUrl} target="_blank" rel="noopener noreferrer">
+            AI and the Future of Mathematics
+          </a>.
+        </p>
+      </section>
       <p className="discussion-byline" id="people">
         {de ? "Eine Initiative von " : "An initiative by "}
         {initiators.map((p, i) => (

@@ -29,7 +29,10 @@ test("The article retains its full structure, tables, footnotes and source PDF",
     assert.ok(html.includes(translated.footnotesHtml));
     const home = await fs.readFile(path.join(root, paths[lang].home, "index.html"), "utf8");
     const resources = await fs.readFile(path.join(root, paths[lang].resources, "index.html"), "utf8");
-    for (const entry of [home, resources]) assert.ok(entry.includes('ki-horizonte/') || entry.includes('ai-horizons/'));
+    const position = await fs.readFile(path.join(root, paths[lang].infrastructure, "index.html"), "utf8");
+    assert.ok(home.includes(paths[lang].infrastructure));
+    for (const entry of [position, resources]) assert.ok(entry.includes(paths[lang].horizons));
+    assert.ok(html.includes(paths[lang].infrastructure));
   }
   assert.deepEqual(
     await fs.readFile(path.join(root, "assets/ki-horizonte-2026-11-17.pdf")),

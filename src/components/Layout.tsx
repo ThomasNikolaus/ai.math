@@ -104,7 +104,7 @@ export function Layout({ route, children }: { route: PageRoute; children: ReactN
         </a>
         <nav className="section-nav" aria-label={de ? "Hauptnavigation" : "Main navigation"}>
           {navigation.map((page) => (
-            <a href={link(lang, page)} key={page} aria-current={view === page ? "page" : undefined}>
+            <a href={link(lang, page)} key={page} aria-current={view === page ? "page" : view === "horizons" && page === "infrastructure" ? "location" : undefined}>
               {navigationLabels[lang][page]}
             </a>
           ))}

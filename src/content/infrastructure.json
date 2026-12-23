@@ -1,0 +1,76 @@
+{
+  "de": {
+    "title": "KI als wissenschaftliche Grundversorgung",
+    "introTitle": "Zugang für alle Fachrichtungen",
+    "intro": {
+      "opening": "Wer künftig auf der Höhe seines Faches forschen will, wird auf leistungsfähige, aktuelle KI-Modelle ebenso angewiesen sein wie heute auf wissenschaftliche Literatur und das Wissenschaftsnetz.",
+      "before": "Daher setzt die Teilhabe an Spitzenforschung eine verlässliche KI-Grundversorgung ",
+      "emphasis": "unabhängig von Fachrichtung, Standort und Drittmittelausstattung",
+      "after": " voraus."
+    },
+    "access": "Dreistufiges Zugangsmodell",
+    "accessIntro": "Für die Nutzung offener Modelle (Inferenz) auf öffentlicher Recheninfrastruktur in Deutschland und Europa schlagen wir ein dreistufiges Zugangsmodell vor.",
+    "tiers": [
+      {
+        "title": "Grundversorgung",
+        "body": "Großzügiges Monatskontingent, automatisch über die Hochschulkennung und ohne Antrag."
+      },
+      {
+        "title": "Erweiterte Forschungsnutzung",
+        "body": "Kurzfristig größere Kontingente mit minimalem bürokratischem Aufwand."
+      },
+      {
+        "title": "Großprojekte",
+        "body": "Wissenschaftliche Begutachtung bei außergewöhnlich hohem Rechenbedarf."
+      }
+    ],
+    "independence": "Wissenschaftliche Unabhängigkeit",
+    "operation": "Der öffentliche Betrieb offener Modelle ist essenziell für die wissenschaftliche Unabhängigkeit. Als organisatorischer Rahmen in Deutschland bietet sich der Verbund für Nationales Hochleistungsrechnen (NHR) an.",
+    "protection": "Schutz unveröffentlichter Forschung",
+    "commercial": "Solange die Spitzenforschung auch auf führende kommerzielle Modelle angewiesen ist, sollten Rahmenverträge den Zugang und den Schutz vertraulicher Forschungsdaten sicherstellen.",
+    "privacy": "Jede weitergehende Nutzung von Eingaben und Ergebnissen, etwa zum Training von KI-Modellen, setzt die ausdrückliche und informierte Zustimmung der Forschenden voraus.",
+    "principles": "Unsere Forschungsgrundsätze zum Schutz unveröffentlichter Arbeit",
+    "concept": "Ein fachübergreifendes Konzept",
+    "conclusion": "Am Beispiel der Mathematik haben wir bereits erste Bedarfsschätzungen und Modellrechnungen erarbeitet. Auf dieser Grundlage möchten wir gemeinsam mit den wissenschaftlichen Rechenzentren und weiteren Fachgemeinschaften ein fachübergreifendes Konzept für die KI-Grundversorgung entwickeln.",
+    "further": "Technischer Hintergrund",
+    "article": "Horizonte für souveräne KI",
+    "summary": "Thomas Kahle untersucht, welche KI-Modelle Universitäten selbst betreiben können, welche Kosten dabei entstehen und wo die Grenzen der heutigen Infrastruktur liegen."
+  },
+  "en": {
+    "title": "Universal access to AI for research",
+    "introTitle": "Access across disciplines",
+    "intro": {
+      "opening": "In the future, researchers working at the forefront of their fields will depend on powerful, up-to-date AI models just as they depend on scholarly literature and research networks today.",
+      "before": "Taking part in cutting-edge research will therefore require reliable access to AI ",
+      "emphasis": "regardless of discipline, location or external funding",
+      "after": "."
+    },
+    "access": "Three levels of access",
+    "accessIntro": "We propose three levels of access to open models for inference on public computing infrastructure in Germany and across Europe.",
+    "tiers": [
+      {
+        "title": "Basic access",
+        "body": "A generous monthly allowance, provided automatically through a university account without an application."
+      },
+      {
+        "title": "Extended research access",
+        "body": "Larger allowances at short notice with minimal paperwork."
+      },
+      {
+        "title": "Large-scale projects",
+        "body": "Peer review for projects with exceptionally high computing needs."
+      }
+    ],
+    "independence": "Scientific independence",
+    "operation": "Running open models on public infrastructure is essential to scientific independence. In Germany, the National High Performance Computing Alliance (NHR) could provide the organisational framework.",
+    "protection": "Protecting unpublished research",
+    "commercial": "As long as cutting-edge research also depends on leading commercial models, framework agreements should ensure access and protect confidential research data.",
+    "privacy": "Any further use of inputs and outputs, for example to train AI models, requires the researchers’ explicit and informed consent.",
+    "principles": "Our research principles on protecting unpublished work",
+    "concept": "A plan across disciplines",
+    "conclusion": "Taking mathematics as an example, we have already produced initial estimates of demand and carried out model calculations. Building on this work, we would like to develop a plan for basic access to AI across disciplines together with research computing centres and other research communities.",
+    "further": "Technical background",
+    "article": "Horizons for Sovereign AI",
+    "summary": "Thomas Kahle examines which AI models universities can run themselves, what this costs and where current infrastructure falls short."
+  }
+}

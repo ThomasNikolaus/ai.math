@@ -25,6 +25,7 @@ const entries = {
   papers: ["research", "PositionPaper"],
   teaching: ["education", "TeachingPaper"],
   resources: ["resources", "Resources"],
+  infrastructure: ["infrastructure", "Infrastructure"],
   horizons: ["horizons", "AIHorizons"],
   imprint: ["imprint", "Imprint"],
   privacy: ["privacy", "Privacy"],
