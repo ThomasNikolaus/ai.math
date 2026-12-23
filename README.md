@@ -1,93 +1,107 @@
 # AI.MATH
 
-Die Website bietet fünf Inhaltsseiten sowie Impressum und Datenschutzhinweise pro Sprache. Die HTML-Dateien enthalten den Seiteninhalt bereits beim Ausliefern; JavaScript ergänzt die aufklappbaren Antworten und die Padlet-Boards.
+| Fassung | Deutsch | English | Wo bearbeiten? |
+| --- | --- | --- | --- |
+| Hauptseite | [ai.math.ms/de/](https://ai.math.ms/de/) | [ai.math.ms/en/](https://ai.math.ms/en/) | [`main`](https://github.com/ThomasNikolaus/ai.math/tree/main) |
+| Vorschau zur Abstimmung | [Vorschau öffnen](https://ai.math.ms/preview/de/) | [Open preview](https://ai.math.ms/preview/en/) | [`preview/december-2026`](https://github.com/ThomasNikolaus/ai.math/tree/preview/december-2026) |
 
-## Aufbau
+**Zum Gegenlesen reicht der Link.** Die Vorschau ist öffentlich abrufbar, auch ohne GitHub-Konto. Die Hauptseite verlinkt sie nicht. `noindex,nofollow` bittet Suchmaschinen, sie auszulassen. Vertrauliche Inhalte gehören dort nicht hin.
 
-| Bereich                   | Deutsch                    | English                    |
-| ------------------------- | -------------------------- | -------------------------- |
-| Startseite                | `de/index.html`            | `en/index.html`            |
-| Forschung                 | `de/forschung/index.html`  | `en/research/index.html`   |
-| Lehre                     | `de/lehre/index.html`      | `en/education/index.html`  |
-| Infrastruktur             | `de/ki-horizonte/index.html` | `en/ai-horizons/index.html` |
-| Links und Veranstaltungen | `de/links/index.html`      | `en/resources/index.html`  |
-| Impressum                 | `de/impressum/index.html`  | `en/legal-notice/index.html` |
-| Datenschutz               | `de/datenschutz/index.html` | `en/privacy/index.html` |
+**Für Änderungen am Entwurf** den Zweig `preview/december-2026` wählen. Dort liegen die bearbeitbaren Texte und das Vorschauwerkzeug. Der Ordner `preview/` auf `main` enthält nur die fertigen Seiten. Ein Push in den Entwurfszweig allein ändert keine der beiden Onlinefassungen.
 
-Die Startdatei `index.html` führt anhand der gespeicherten Sprachwahl bzw. Browsersprache zur Startseite. Alte Links wie `#/de/papers/principle-1` führen weiterhin zum passenden Abschnitt. Die relativen Pfade funktionieren sowohl unter `thomasnikolaus.github.io/ai.math/` als auch mit einer eigenen Domain.
+## Wo stehen die Texte?
 
-Impressum und Datenschutz sind im Fußbereich jeder Seite verlinkt. `404.html` enthält eine zweisprachige Fehlerseite, die auch bei beliebig tiefen ungültigen URLs ohne JavaScript funktioniert.
+Bitte Deutsch und Englisch gemeinsam pflegen. Die meisten Texte stehen unter `src/content/`. Einzelne Überschriften, Einleitungen und Linktexte stehen in der jeweiligen Vorlage unter `src/pages/`. Beim nächsten Build werden die HTML-Dateien und die Dateien unter `assets/` neu erzeugt. Deshalb immer die Quellen bearbeiten.
 
-## Änderungen vornehmen
+| Bereich | Text in `src/content/` | Vorlage in `src/pages/` |
+| --- | --- | --- |
+| Startseite | `home.json` | `home.tsx` |
+| Forschung | `research.json` | `research.tsx` |
+| Lehre | `teaching.json` | `education.tsx` |
+| KI-Grundversorgung (Dezember-Entwurf) | `infrastructure.json` | `infrastructure.tsx` |
+| Artikel von Thomas Kahle | `ki-horizonte.json`, `ki-horizonte.en.json` | `horizons.tsx` |
+| Materialien und Veranstaltungen | `resources.json` | `resources.tsx` |
+| Impressum und Datenschutz | Texte direkt in den Vorlagen | `imprint.tsx`, `privacy.tsx` |
 
-- `src/content/`: Texte der Startseite, Positionspapiere, Fragen, Perspektiven und Linkliste, jeweils in beiden Sprachen.
-- `src/pages/`: Vorlage jeder Seite, einschließlich ihrer weiteren Texte. Die Impressumsangaben stehen in `src/pages/imprint.tsx`.
-- `src/components/`: gemeinsame Navigation, Überschriften, Diskussionsboards und Bedienelemente.
-- `src/styles.css`: die bisherige Formatierung einschließlich Druckansicht.
-- `src/site.ts`: Seitentitel, Autor:innen, Seminaradresse und Padlet-Adressen.
-- `src/metadata.mjs`: individuelle Seitenbeschreibungen für beide Sprachen.
-- `src/pages/privacy.tsx`: Datenschutzhinweise zum tatsächlichen Betrieb der Seite.
-- `src/favicon.svg`, `src/favicon.png`, `src/apple-touch-icon.png`: Website-Symbole; SVG ist die bearbeitbare Vorlage.
-- `src/social-preview-*.svg` und `.png`: zweisprachige Vorschaugrafiken; nach Änderungen an SVG auch die PNG-Dateien neu exportieren (1200 × 630 Pixel).
-- `src/routing.mjs`: Seitenadressen und Kompatibilität mit alten Links.
+Im Dezember 2026 führt der Reiter **Infrastruktur** auf der Hauptseite zu Thomas Kahles Artikel „Horizonte für souveräne KI“. In der [deutschen](https://ai.math.ms/preview/de/infrastruktur/) und [englischen Vorschau](https://ai.math.ms/preview/en/infrastructure/) führt er zum Vorschlag der Initiative. Von dort ist Kahles Artikel weiterhin erreichbar.
 
-Die erzeugten HTML-Dateien und Dateien in `assets/` werden beim Bauen überschrieben. Dauerhafte Änderungen deshalb in `src/` vornehmen.
+## Änderungen lokal ansehen
 
-### Artikel „Horizonte für souveräne KI“
-
-Die Website enthält unter dem Reiter „Infrastruktur“ / „Infrastructure“ den Artikel von Thomas Kahle (Stand 17. November 2026) unter `de/ki-horizonte/` und seine vollständige englische Übersetzung „Horizons for Sovereign AI“ unter `en/ai-horizons/`. Startseite und Materialseite verlinken den Beitrag in beiden Sprachen.
-
-`src/content/ki-horizonte.json` enthält den vollständigen, aus der LaTeX-Quelle übernommenen Text mit Abschnittskennungen, Tabellen, internen Verweisen und Fußnoten; `ki-horizonte.en.json` enthält die englische Übersetzung mit denselben Kennungen und Verweisen. Die unveränderten Originaldateien liegen in `src/documents/`. Das deutsche PDF wird beim Build als Quelldokument mitgeführt; die Artikelseite zeigt keinen Download-Link. Die TeX-Datei bleibt eine Quelldatei. Die Quelle wurde mit TeX4ht konvertiert und semantisch bereinigt. Alle 106 Quelllinks, 186 Tabellenzellen, vier Fußnoten und 24 Glossarbegriffe wurden mit der Vorlage abgeglichen.
-
-Die Vorschauseiten unter `preview/` wurden nach der Veröffentlichung entfernt. Die regulären Seiten verwenden die kanonischen Adressen ohne `preview/` und sind für Suchmaschinen freigegeben.
-
-Voraussetzungen: Node.js ab Version 22 und pnpm 11.
+Benötigt werden Git, Node.js (Version 24 empfohlen) und pnpm 11. Wer die gemeinsame Vorschau aktualisieren möchte, arbeitet am einfachsten mit zwei getrennten Ordnern. Diese Befehle legen sie einmalig nebeneinander an.
 
 ```sh
+git clone --branch preview/december-2026 https://github.com/ThomasNikolaus/ai.math.git ai-math-entwurf
+git clone --branch main https://github.com/ThomasNikolaus/ai.math.git ai-math-live
+cd ai-math-entwurf
 pnpm install --frozen-lockfile
+```
+
+Vor der Bearbeitung im gewünschten Ordner mit `git status` den Zweig prüfen und bei sauberem Arbeitsstand mit `git pull --ff-only` die neuesten Änderungen holen. Nach der Bearbeitung im selben Ordner die Seiten bauen, testen und den lokalen Server starten.
+
+```sh
 pnpm build
 pnpm test
 pnpm preview
 ```
 
-Die Vorschau steht dann unter `http://127.0.0.1:4173/`. `PREVIEW_BASE=/ai.math/ pnpm preview` bildet den GitHub-Projektpfad nach.
+Im Browser [Deutsch](http://127.0.0.1:4173/de/) und [Englisch](http://127.0.0.1:4173/en/) prüfen, auch den Sprachwechsel. **`pnpm preview` zeigt nur die lokal gebauten Dateien** und lädt nichts hoch. Nach jeder Textänderung erneut `pnpm build` ausführen und die Seite neu laden. Den lokalen Server mit Strg+C beenden.
 
-## GitHub Pages
+## Die gemeinsame Vorschau aktualisieren
 
-Die bisherige Einstellung bleibt passend: **Settings → Pages → Deploy from a branch → main → / (root)**. Die fertigen Dateien liegen bereits im Repository-Hauptverzeichnis; GitHub muss keinen eigenen Build ausführen.
+1. **Entwurf sichern.** Im Ordner `ai-math-entwurf` auf `preview/december-2026` die geprüften Quellen und die dazu erzeugten Dateien gemeinsam committen und in diesen Zweig pushen. So können alle am gleichen Stand weiterarbeiten. Für eine reine Textänderung genügen in der Regel die folgenden Schritte. Vor dem Commit die Dateiliste prüfen.
 
-Die öffentliche Domain ist `https://ai.math.ms/`. Die Datei `CNAME` im Repository ordnet sie diesem GitHub-Pages-Projekt zu; der DNS-Eintrag `ai.math.ms → thomasnikolaus.github.io` wird außerhalb von GitHub verwaltet. In den Pages-Einstellungen sollte nach Bereitstellung des Zertifikats **Enforce HTTPS** aktiviert sein.
+   ```sh
+   git status -sb
+   git add -- src/ de/ en/ index.html assets/ generated-files.json
+   git diff --cached --stat
+   git commit -m "Update bilingual draft"
+   git push origin preview/december-2026
+   ```
 
-Nach einer Änderung zuerst `pnpm build` und `pnpm test` ausführen. Anschließend Quelldateien **und** erzeugte Dateien gemeinsam committen und pushen:
+2. **Vorschau erzeugen.** Nach dem Build im selben Ordner das folgende Skript ausführen. Es erstellt unter `.build/serve/preview/` eine eigene Fassung mit Vorschautiteln, separater Sprachwahl, Adressen unter `/preview/` und `noindex,nofollow`.
 
-```sh
-git add -A
-git commit -m "Update website"
-git push
-```
+   ```sh
+   node scripts/share-preview.mjs
+   ```
 
-`generated-files.json` verzeichnet die erzeugten Dateien. CSS-, JavaScript-Dateien und Vorschaugrafiken mit einem Inhaltsfingerabdruck im Namen bleiben bei späteren Builds erhalten und werden weiterhin mit veröffentlicht. So finden auch zwischengespeicherte HTML-Seiten ihre passenden Layoutdateien und Skripte, einschließlich gemeinsamer JavaScript-Module und Vorschaugrafiken. Diese Dateien nicht beim Veröffentlichen aufräumen. Andere veraltete erzeugte Dateien werden ausschließlich anhand dieser Liste entfernt. Eine später angelegte `CNAME` für eine eigene Domain bleibt erhalten. `.nojekyll` sorgt für die direkte Auslieferung der statischen Dateien.
+3. **Nur die Vorschau übertragen.** Vom Entwurfsordner in die zweite Kopie wechseln. Vor dem Kopieren prüfen, dass `git status -sb` den Zweig `main` und keine lokalen Änderungen oder ausstehenden Commits zeigt.
 
-Padlet wird weiterhin erst nach Klick auf „Diskussionsboard öffnen“ geladen. Beim Wechsel der Sprache bleiben geöffnete Antworten und ein bereits geöffnetes Board erhalten.
+   ```sh
+   cd ../ai-math-live
+   git status -sb
+   git pull --ff-only
+   ```
 
-## Seiteninformationen und Domain
+   ```sh
+   mkdir -p preview
+   cp -R ../ai-math-entwurf/.build/serve/preview/. preview/
+   git add -- preview/
+   git diff --cached --stat
+   ```
 
-Der Build erzeugt Beschreibungen, Canonical- und vollständige hreflang-Adressen, Open-Graph- und Twitter-Vorschauen, Website-Strukturdaten auf der Einstiegsseite, Icons, `sitemap.xml` und `robots.txt`. Die Website ist seit dem 17. September 2026 für Suchmaschinen freigegeben: Alle regulären HTML-Seiten einschließlich der Spracheinstiegsseite tragen `index,follow`. Nur die Fehlerseite `404.html` bleibt mit `noindex,nofollow` ausgeschlossen. `robots.txt` erlaubt das Abrufen und verweist auf `https://ai.math.ms/sitemap.xml`; die Sitemap enthält die 16 kanonischen Seiten in beiden Sprachen. Google entscheidet selbst, wann und welche Seiten indexiert werden.
+4. **Prüfen und veröffentlichen.** In der Liste dürfen ausschließlich Pfade unter `preview/` stehen. Der Kopierbefehl erhält ältere Dateien. Falls eine Seite entfallen ist, die zugehörige alte HTML-Datei unter `preview/` gezielt mit `git rm` entfernen. Mit `pnpm preview` in `ai-math-live` lassen sich [Vorschau DE](http://127.0.0.1:4173/preview/de/) und [Vorschau EN](http://127.0.0.1:4173/preview/en/) vorab prüfen. Dann den Server beenden und nur die Vorschau veröffentlichen.
 
-Search Console wurde im Rahmen dieser Freigabe nicht eingerichtet und die Sitemap dort nicht eingereicht. Optional kann die Website als URL-Präfix-Property `https://ai.math.ms/` in Google Search Console bestätigt und anschließend `https://ai.math.ms/sitemap.xml` eingereicht werden. Ein bestätigter Zugang ist auch Voraussetzung für einzelne Anträge auf erneute Indexierung. Die Freigabe der Website funktioniert unabhängig davon.
+   ```sh
+   git commit -m "Update bilingual preview" -- preview/
+   git push origin main
+   ```
 
-Die öffentliche Basisadresse wird beim Bauen in dieser Reihenfolge bestimmt:
+5. Nach der Bereitstellung durch GitHub Pages die beiden Vorschau-Links oben öffnen und die Änderung prüfen. Die Hauptseite behält ihren bisherigen Inhalt.
 
-1. Eine ausdrücklich gesetzte Umgebungsvariable `SITE_URL` (HTTPS, mit optionalem Projektpfad).
-2. Die Domain aus einer vorhandenen `CNAME`-Datei.
-3. `https://thomasnikolaus.github.io/ai.math/`.
+Zum Weitergeben als einzelne HTML-Datei gibt es alternativ im Entwurfsordner nach Schritt 2 den Befehl `node scripts/offline.mjs .build/AI.MATH-Vorschau.html`. Die Datei lässt sich lokal öffnen, ohne etwas zu veröffentlichen.
 
-`CNAME` enthält bereits `ai.math.ms`. Ein normaler Build verwendet diese Adresse für Canonical-Angaben, Sprachverknüpfungen, Vorschaugrafiken, Sitemap und Fehlerseite. Die Freigabe für Suchmaschinen bleibt dabei erhalten. Wird die Domain später über die GitHub-Pages-Einstellungen geändert, den dort erzeugten Commit zuerst mit `git pull --ff-only` übernehmen, anschließend neu bauen, prüfen und die erzeugten Dateien mit veröffentlichen. Der Build selbst ändert weder die DNS-Einstellungen noch die Pages-Einstellungen.
+## Die Hauptseite aktualisieren
 
-Unter der bisherigen GitHub-Projektadresse gilt eine `robots.txt` nur am Host-Stamm, nicht im Unterverzeichnis `/ai.math/`. Auf `ai.math.ms` liegt die mitgelieferte Datei an der richtigen Stelle. Die Indexierungsangaben werden für jede HTML-Seite beim Build erzeugt.
+- **Kleine Korrekturen** im Ordner `ai-math-live` auf `main` vornehmen. Bei der ersten Nutzung dort ebenfalls `pnpm install --frozen-lockfile` ausführen. Dann wie oben bauen, testen und lokal prüfen. Änderungen, die auch den Entwurf betreffen, dort ebenfalls nachziehen.
+- **Nach gemeinsamer Freigabe des Entwurfs** die Änderungen an den Quellen mit dem aktuellen Stand von `main` zusammenführen, etwa über einen Pull Request. Dabei zwischenzeitliche Änderungen an der Hauptseite berücksichtigen. Mit `pnpm build` eine reguläre Fassung erstellen und mit `pnpm test` prüfen. Die exportierten Dateien aus `preview/` enthalten Vorschauadressen und Suchmaschinenausschlüsse und sind für die Hauptseite ungeeignet.
+- **Vor dem Push** mit `git status` und `git diff --cached --stat` prüfen, dass die beabsichtigten Quellen und die zugehörigen erzeugten Dateien einschließlich `generated-files.json` gemeinsam im Commit landen. GitHub Pages liefert die fertigen Dateien aus `main` aus. Ein zusätzlicher Build auf GitHub findet nicht statt.
+- **Wenn die gemeinsame Vorschau nicht mehr gebraucht wird**, den Ordner `preview/` auf `main` in einer eigenen Änderung entfernen und die Links in diesem README aktualisieren.
 
-Die Datenschutzhinweise beruhen auf der aktuellen Einbindung und den verlinkten Angaben von GitHub und Padlet (Stand 15. September 2026). Änderungen an Hosting, Boards, Analysefunktionen oder Speicherverfahren erfordern eine erneute Prüfung des Textes.
+## Technische Hinweise
 
-Der gemeinsame Markenname `AI.MATH` und die Beschreibungen stehen in `src/metadata.mjs`. Browser-Titel, Vorschaukarten, gespeicherte Seitennamen und Website-Strukturdaten verwenden diese Bezeichnung. Die Startseitentitel ergänzen das Thema „KI und Mathematik“ bzw. „AI and Mathematics“. Die Vorschaugrafiken zeigen die Wortmarke mit Cassis-Punkt (`#920055`); das kleine Icon verwendet „AI“ mit Punkt. SVG-Dateien sind die Grafikquellen, PNG-Dateien die Exporte (Vorschau 1200 × 630, Favicon 64 × 64, Apple-Icon 180 × 180). Nach einer Änderung der SVGs auch die PNGs aktualisieren. Neue Vorschaugrafiken erhalten beim Build eine eigene Adresse anhand ihres Inhalts; die bisherigen festen Adressen bleiben gültig. Favicon-Adressen bleiben stabil. Externe Vorschau-Dienste und Suchmaschinen müssen geänderte Metadaten erneut abrufen.
-
-Bei Ergänzungen zu „Fragen & Perspektiven“ bleiben bestehende numerische IDs (`q-1` usw.) und die expliziten Fragekennungen (`A1`, `B1` usw.) in `src/content/questions.json` unverändert. Neue Fragen erhalten neue IDs und zusätzliche Kennungen im jeweiligen Themenblock. Die Sammlung vom 23. September 2026 enthält 36 Fragen, 225 Antwortpositionen und 125 Quellen; Deutsch und Englisch sind synchronisiert.
+- `src/site.ts` enthält Navigation, Namen sowie Links zu Seminar und Matrix. `src/components/` enthält gemeinsame Seitenelemente, `src/styles.css` die Bildschirm- und Druckansicht. Die Positionspapiere verweisen für Rückmeldungen auf den Matrix-Space.
+- `src/routing.mjs` definiert die Sprachpfade und die Weiterleitungen alter Links. Frühere Fragen- und Diskussionsseiten führen zur jeweiligen Startseite. `src/metadata.mjs` enthält Seitentitel und Beschreibungen. Bei Änderungen der Vorschaugrafiken auch die PNG-Dateien aus `src/social-preview-*.svg` neu exportieren (1200 × 630 Pixel).
+- Die Originale von Thomas Kahles Artikel liegen unter `src/documents/`. Der Build übernimmt das deutsche PDF. Die deutschen und englischen Artikeltexte haben dieselben Abschnittskennungen, Tabellen und Fußnoten.
+- `generated-files.json` führt die erzeugten Dateien auf. Ältere CSS-, JavaScript- und Bilddateien mit einem Fingerabdruck im Namen bleiben erhalten, damit zwischengespeicherte Seiten funktionieren.
+- GitHub Pages verwendet **Settings → Pages → Deploy from a branch → main → / (root)**. `CNAME` enthält `ai.math.ms`. `.nojekyll` sorgt für die direkte Auslieferung der statischen Dateien. DNS und HTTPS werden außerhalb des Builds verwaltet.
+- Für absolute Adressen verwendet der Build zuerst `SITE_URL`, dann `CNAME` und zuletzt `https://thomasnikolaus.github.io/ai.math/`. Die reguläre Sitemap enthält die Sprachseiten der Hauptfassung. Fehlerseite, alte Weiterleitungen und gemeinsame Vorschau sind von der Indexierung ausgenommen.
