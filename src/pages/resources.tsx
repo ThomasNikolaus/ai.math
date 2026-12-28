@@ -58,7 +58,7 @@ export function Resources({ lang }: { lang: Lang }) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          {de ? "Zum Seminarprogramm" : "View the seminar programme"}{" "}
+          {de ? "Termine und Programm" : "Dates and programme"}{" "}
           <span aria-hidden="true">↗</span>
         </a>
       </section>
