@@ -6,7 +6,7 @@ export const navigation: View[] = [
   "home",
   "papers",
   "teaching",
-  "horizons",
+  "infrastructure",
   "resources",
 ];
 export const titles: Record<Lang, Record<View, string>> = {
@@ -15,6 +15,7 @@ export const titles: Record<Lang, Record<View, string>> = {
     papers: "Forschung",
     teaching: "Lehre",
     resources: "Materialien & Veranstaltungen",
+    infrastructure: "KI als wissenschaftliche Grundversorgung",
     horizons: "Horizonte für souveräne KI",
     imprint: "Impressum",
     privacy: "Datenschutz",
@@ -24,14 +25,15 @@ export const titles: Record<Lang, Record<View, string>> = {
     papers: "Research",
     teaching: "Education",
     resources: "Resources & Events",
+    infrastructure: "Universal access to AI for research",
     horizons: "Horizons for Sovereign AI",
     imprint: "Legal notice",
     privacy: "Privacy",
   },
 };
 export const navigationLabels: Record<Lang, Record<View, string>> = {
-  de: { ...titles.de, horizons: "Infrastruktur" },
-  en: { ...titles.en, horizons: "Infrastructure" },
+  de: { ...titles.de, infrastructure: "Infrastruktur" },
+  en: { ...titles.en, infrastructure: "Infrastructure" },
 };
 export const initiators = [
   { name: "Claudia Alfes", homepage: "https://www.claudia-alfes.de/" },
