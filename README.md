@@ -4,7 +4,7 @@
 | --- | --- | --- | --- |
 | Hauptseite | [ai.math.ms/de/](https://ai.math.ms/de/) | [ai.math.ms/en/](https://ai.math.ms/en/) | [`main`](https://github.com/ThomasNikolaus/ai.math/tree/main) |
 
-Der Stand der Dezember-Vorschau ist im Zweig [`preview/december-2026`](https://github.com/ThomasNikolaus/ai.math/tree/preview/december-2026) archiviert.
+Der Stand der [Dezember-Vorschau](https://github.com/ThomasNikolaus/ai.math/tree/6be41fe527c1d54582de6c172ed56d3f32e100ae) ist in der Git-Historie archiviert.
 
 ## Wo stehen die Texte?
 
