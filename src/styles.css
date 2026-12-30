@@ -121,6 +121,13 @@ html{overflow-x:clip}.view-experiences .embed-wrap iframe{display:block;width:ca
 .site-shell.view-horizons .section-nav>a[aria-current="location"]{color:var(--discussion-accent)}
 .site-shell .paper-index .article-reference{color:var(--discussion-accent)}
 .site-shell .article-reference svg{flex-shrink:0;align-self:center}
+@media screen{
+  .site-shell.view-infrastructure .page-heading,
+  .site-shell.view-infrastructure .paper-byline,
+  .site-shell.view-infrastructure .version-date,
+  .site-shell.view-infrastructure .paper-toolbar,
+  .site-shell.view-infrastructure .infrastructure-body{max-width:850px}
+}
 .site-shell .infrastructure-body{padding:22px 0 56px}
 .site-shell .infrastructure-body>section{margin-top:30px}
 .site-shell .infrastructure-body h2{overflow-wrap:break-word;hyphens:auto}
