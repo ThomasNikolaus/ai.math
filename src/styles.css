@@ -120,19 +120,19 @@ html{overflow-x:clip}.view-experiences .embed-wrap iframe{display:block;width:ca
 .site-shell.view-horizons .section-nav>a[aria-current="location"]{color:var(--discussion-accent)}
 .site-shell .paper-index .article-reference{color:var(--discussion-accent)}
 .site-shell .article-reference svg{flex-shrink:0;align-self:center}
-.site-shell .infrastructure-body>section+section{margin-top:36px}
+.site-shell .infrastructure-body{padding:22px 0 56px}
+.site-shell .infrastructure-body>section{margin-top:30px}
 .site-shell .infrastructure-body h2{overflow-wrap:break-word;hyphens:auto}
-.site-shell .infrastructure-body .principle{padding:10px 0}
-.site-shell .infrastructure-body #tiers .principle:last-child{padding-bottom:0}
+.site-shell .infrastructure-body .access-tiers{list-style:decimal;padding-left:1.55em;margin:0 0 22px;color:var(--discussion-text);line-height:1.8}
+.site-shell .infrastructure-body .access-tiers li+li{margin-top:8px}
 .site-shell .infrastructure-body a{color:var(--discussion-accent);text-underline-offset:.18em;text-decoration:underline}
 .site-shell .infrastructure-body a:hover{text-decoration-thickness:2px}
 .site-shell .infrastructure-body a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
-.site-shell .infrastructure-body .technical-background{border-top:1px solid var(--border);padding-top:25px}
-.site-shell .infrastructure-body .technical-background h2 a{color:var(--foreground);text-decoration:none}
-.site-shell .infrastructure-body .technical-background h2 a:hover{color:var(--discussion-accent)}
-.site-shell .infrastructure-body .technical-background .principles-label{margin:0 0 12px}
+.site-shell .infrastructure-body .technical-background{border-top:1px solid var(--border);margin-top:30px;padding-top:20px}
+.site-shell .infrastructure-body .technical-background .principles-label{border:0;margin:0 0 8px;padding:0}
 .site-shell .infrastructure-body .read-article{display:inline-flex;align-items:center;gap:12px;font-weight:600}
 @media print{
-  .site-shell .infrastructure-body>section+section{margin-top:16pt}
+  .site-shell .infrastructure-body{padding:0}
+  .site-shell .infrastructure-body>section{margin-top:16pt}
   .site-shell .infrastructure-body .technical-background{break-inside:avoid}
 }
