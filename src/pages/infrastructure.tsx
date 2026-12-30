@@ -3,6 +3,7 @@ import { useSiteLink } from "../components/Layout";
 import { MatrixDiscussion } from "../components/MatrixDiscussion";
 import { PageHeading } from "../components/PageHeading";
 import { Button } from "../components/ui/button";
+import { initiators } from "../site";
 import type { Lang } from "../types";
 import position from "../content/infrastructure.json";
 
@@ -15,7 +16,15 @@ export function Infrastructure({ lang }: { lang: Lang }) {
     <>
       <PageHeading eyebrow="" title={copy.title} subtitle={copy.title} />
       <div className="paper-byline">
-        {de ? "Ein Vorschlag der Initiative AI.MATH" : "A proposal by the AI.MATH initiative"}
+        {de ? "Von " : "Authors: "}
+        {initiators.map((person, i) => (
+          <span key={person.name}>
+            {i > 0 && " · "}
+            <a href={person.homepage} target="_blank" rel="noopener noreferrer">
+              {person.name}
+            </a>
+          </span>
+        ))}
       </div>
       <p className="version-date">
         {de ? "Stand: " : "Last updated: "}
