@@ -31,11 +31,12 @@ html{overflow-x:clip}.view-experiences .embed-wrap iframe{display:block;width:ca
 
 /* Home: short introduction, direct entry points, then the longer background. */
 .site-shell.view-home .page-heading .brand-dot{color:#920055}
-.site-shell.view-home .page-heading>p:last-child{color:var(--discussion-text)}
+.site-shell.view-home .page-heading>p:last-child,
+.site-shell.view-home .landing-mission{font-size:1.125rem;color:var(--discussion-text)}
 .site-shell.view-home .landing-paths{margin:4px 0 42px}
 @media(min-width:1001px){.site-shell.view-home .landing-paths{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .site-shell.view-home .page-heading{padding-bottom:0}
-.site-shell.view-home .landing-mission{max-width:850px;margin:16px 0 34px;font-size:1.0625rem;line-height:1.75;color:var(--discussion-text)}
+.site-shell.view-home .landing-mission{max-width:850px;margin:16px 0 34px;line-height:1.75}
 .site-shell.view-home .landing-exchange{margin:38px 0 32px}
 .site-shell.view-home .landing-background p:first-of-type{font-weight:550;color:var(--foreground)}
 .site-shell.view-home .landing-prose h2{font-family:Georgia,"Times New Roman",serif;color:var(--foreground);font-size:clamp(1.5rem,3vw,1.875rem);line-height:1.25;margin:0 0 24px}
