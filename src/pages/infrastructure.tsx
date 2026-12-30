@@ -18,7 +18,7 @@ export function Infrastructure({ lang }: { lang: Lang }) {
         {de ? "Ein Vorschlag der Initiative AI.MATH" : "A proposal by the AI.MATH initiative"}
       </div>
       <p className="version-date">
-        {de ? "Entwurf vom " : "Draft of "}
+        {de ? "Stand: " : "Last updated: "}
         <time dateTime="2026-12-21">{de ? "21. Dezember 2026" : "21 December 2026"}</time>
       </p>
       <div className="paper-toolbar">
@@ -54,7 +54,7 @@ export function Infrastructure({ lang }: { lang: Lang }) {
           </a>
         </div>
       </article>
-      <MatrixDiscussion lang={lang} />
+      <MatrixDiscussion lang={lang} workingDocument={false} />
     </>
   );
 }

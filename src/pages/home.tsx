@@ -31,8 +31,8 @@ export function Landing({ lang }: { lang: Lang }) {
       />
       <p className="landing-mission">
         {de
-          ? "Mit AI.MATH möchten wir die Zukunft der mathematischen Forschung und Ausbildung aktiv mitgestalten und unsere Erfahrungen in die gesellschaftliche und wissenschaftspolitische Diskussion einbringen."
-          : "Through AI.MATH, we aim to help shape the future of mathematical research and education and bring our experience to public debate and science policy."}
+          ? "Wir formulieren Grundsätze für den Einsatz von KI in der mathematischen Forschung und Lehre und schlagen eine wissenschaftliche KI-Grundversorgung vor."
+          : "We set out principles for the use of AI in mathematical research and education and propose a framework for universal access to AI for research."}
       </p>
       <div className="discussion-paths landing-paths">
         {topics.map(({page, icon: Icon, ...text}) => (
